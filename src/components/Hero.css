@@ -1,0 +1,30 @@
+.hero { padding-block: clamp(40px, 6vw, 88px) clamp(56px, 8vw, 104px); }
+.hero__grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
+.hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.5rem); font-weight: 800; line-height: 1.03; letter-spacing: -0.035em; }
+.hero__copy > p { margin-top: 22px; max-width: 520px; font-size: 1.15rem; color: var(--muted); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.hero__stats { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); }
+.hero__stats dt { font-family: var(--font-head); font-weight: 800; font-size: 1.6rem; }
+.hero__stats dd { color: var(--muted); font-size: 0.95rem; }
+
+/* nested boxes */
+.nest { position: relative; padding: 46px 22px 40px; border: 2px solid; border-radius: 22px; animation: nest-in 0.6s ease-out both; }
+.nest::after { content: "</div>"; position: absolute; left: 22px; bottom: 12px; font-family: var(--font-mono); font-size: 0.78rem; opacity: 0.75; }
+.nest__tag { position: absolute; top: 14px; left: 22px; font-family: var(--font-mono); font-size: 0.78rem; }
+.nest__title { font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; }
+.nest__text { color: var(--muted); margin-bottom: 20px; }
+.nest--1 { border-color: var(--cobalt); background: #eef2ff; color: var(--cobalt); }
+.nest--1 > .nest__title, .nest--1 > .nest__text { color: var(--navy); }
+.nest--1 > .nest__text { color: var(--muted); }
+.nest--2 { border-color: var(--mint); background: #e4f8f5; color: #0b8478; animation-delay: 0.35s; }
+.nest--2 > .nest__title { color: var(--navy); margin-bottom: 12px; }
+.nest--3 { border-color: #e0a100; background: #fff6dc; color: #8a6400; animation-delay: 0.7s; }
+.nest--3 > .nest__title { color: var(--navy); margin-bottom: 10px; }
+.nest__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.nest__chips li { padding: 5px 12px; border-radius: 999px; background: #fff; border: 1px solid #a7e6de; font-size: 0.9rem; font-weight: 500; color: var(--navy); }
+.nest__badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--sun); color: var(--navy); font-weight: 600; font-size: 0.9rem; }
+@keyframes nest-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+  .hero__grid { grid-template-columns: 1fr; }
+}
